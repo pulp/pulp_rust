@@ -10,3 +10,4 @@ include unittest_requirements.txt
 exclude releasing.md
 
 exclude .gitleaks.toml
+exclude ci_requirements.txt
