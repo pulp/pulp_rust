@@ -326,7 +326,7 @@ class RustRepositoryViewSet(core.RepositoryViewSet, ModifyRepositoryActionMixin,
         responses={202: AsyncOperationResponseSerializer},
     )
     @action(detail=True, methods=["post"], serializer_class=RepositorySyncURLSerializer)
-    def sync(self, request, pk):
+    def sync(self, request, pk, **kwargs):
         """
         Dispatches a sync task.
         """
@@ -358,7 +358,7 @@ class RustRepositoryViewSet(core.RepositoryViewSet, ModifyRepositoryActionMixin,
         methods=["post"],
         serializer_class=serializers.RepositoryAddCachedContentSerializer,
     )
-    def add_cached_content(self, request, pk):
+    def add_cached_content(self, request, pk, **kwargs):
         """
         Add to the repository any new content that was cached using the remote since the last
         repository version was created.
